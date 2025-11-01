@@ -1,0 +1,81 @@
+#navbar {
+  width: 100%;
+  font-family: "Poppins", sans-serif;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+
+.pages {
+  display: flex;
+  gap: 25px;
+}
+
+.pages li a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  font-size: 18px;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.pages li a:hover {
+  color: #11110e;
+  transform: scale(1.1);
+}
+
+
+
+@media (max-width: 900px) {
+  .pages {
+    gap: 15px;
+  }
+
+  .pages li a {
+    font-size: 16px;
+  }
+}
+
+
+
+/* //////////////////////////////////////////////////// */
+
+
+
+@media (max-width: 600px) {
+  .pages {
+    flex-direction: block;
+    position: flex;
+    top: 100px;
+    right: 0;
+    width: 100%;
+    text-align: center;
+    padding: 15px 0;
+    
+  }
+
+
+  }
+  .pages.active {
+    display: flex;
+  }
+
+  #navbar .menu-icon {
+    display: block;
+    font-size: 28px;
+    cursor: pointer;
+    color: white;
+    margin-right: 10px;
+  }
+
+
+
+.menu-icon {
+  display: none;
+}
+
+

@@ -2,31 +2,39 @@ import React from "react";
 import AppBar from "@mui/material/AppBar";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
-import Button from "@mui/material/Button";
 import Box from "@mui/material/Box";
-import "../style/navBar.css";
+import { Link } from "react-router-dom";
+import "./style/navBar.css"
 
 
 export default function Navbar() {
-  const pages = ["Home", "Services", "Purchase", "Contact", "About Us"];
-
   return (
     <div id="navbar">
-    <AppBar position="static"  style={{ backgroundColor: "rgb(128, 128, 128)" }}>
-      <Toolbar sx={{ display: "flex", justifyContent: "space-between" }}>
-        <Typography variant="h6" sx={{ fontWeight: "bold" }}>
-          MyWebsite
-        </Typography>
+      <AppBar
+        position="static"
+        style={{
+          backgroundColor: "rgba(80, 59, 59, 1)",
+          color: "rgba(255, 255, 255, 1)",
+          height: "100px",
+          paddingTop: "15px",
+        }}
+      >
+        <Toolbar sx={{ display: "flex", justifyContent: "space-between" }}>
+          <Typography className="title" variant="h6" sx={{ fontWeight: "bold" }}>
+            Dolls Store
+          </Typography>
 
-        <Box>
-          {pages.map((page) => (
-            <Button key={page} color="inherit" sx={{ mx: 1 }}>
-              {page}
-            </Button>
-          ))}
-        </Box>
-      </Toolbar>
-    </AppBar>
+          <Box>
+            <ul className="pages">
+              <li><Link to="/">Home</Link></li>
+              <li><Link to="/about">About</Link></li>
+              <li><Link to="/services">Services</Link></li>
+              <li><Link to="/purchase">Purchase</Link></li>
+              <li><Link to="/contact">Contact</Link></li>
+            </ul>
+          </Box>
+        </Toolbar>
+      </AppBar>
     </div>
   );
 }
